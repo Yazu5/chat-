@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TikTok DM - dri</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #000; color: #fff; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        /* Header */
+        .header { display: flex; align-items: center; padding: 10px 15px; border-bottom: 0.5px solid #333; background: #000; z-index: 10; }
+        .back-btn { font-size: 24px; margin-right: 15px; color: #fff; }
+        .profile-pic { width: 35px; height: 35px; border-radius: 50%; background: #000; border: 1.5px solid #333; margin-right: 10px; }
+        .user-info .name { font-weight: 600; font-size: 15px; color: #fff; }
+        .user-info .status { font-size: 11px; color: #22c55e; display: flex; align-items: center; }
+        .user-info .status::before { content: ''; width: 6px; height: 6px; background: #22c55e; border-radius: 50%; margin-right: 4px; }
+
+        /* Chat Area */
+        .chat-container { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #000; }
+        .bubble { max-width: 75%; padding: 10px 15px; border-radius: 18px; font-size: 15px; line-height: 1.4; display: none; position: relative; }
+        .incoming { background-color: #262626; align-self: flex-start; color: #fff; border-bottom-left-radius: 4px; }
+        .typing { font-style: italic; color: #757575; font-size: 13px; display: none; align-self: flex-start; margin-left: 5px; margin-bottom: 10px; }
+
+        /* Footer */
+        .footer { padding: 10px 15px; border-top: 0.5px solid #333; display: flex; align-items: center; gap: 10px; background: #000; }
+        .input-bar { background: #1a1a1a; flex: 1; padding: 8px 15px; border-radius: 20px; color: #757575; font-size: 14px; border: 1px solid #333; }
+        .heart-btn { font-size: 24px; color: #ff3b5c; cursor: pointer; border: none; background: none; outline: none; }
+
+        /* Animation */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .show { display: block; animation: fadeIn 0.3s ease forwards; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="back-btn">‹</div>
+        <div class="profile-pic"></div> <div class="user-info">
+            <div class="name">dri</div>
+            <div class="status">Active now</div>
+        </div>
+    </div>
+
+    <div class="chat-container" id="chat">
+        <div class="typing" id="typing">dri is typing...</div>
+    </div>
+
+    <div class="footer">
+        <div class="input-bar">Message...</div>
+        <button class="heart-btn" id="heartBtn">❤️</button>
+    </div>
+
+    <script>
+        // YOUR EXACT WORDS
+        const messages = [
+            "sana magustuhan mo to hahshsa",
+            "ang hirap nya kasi puro error pero naayos ko na",
+            "unique, diba?",
+            "anw, merry christmas",
+            "the password is CHRISTMAS"
+        ];
+
+        const chat = document.getElementById('chat');
+        const typing = document.getElementById('typing');
+        const heartBtn = document.getElementById('heartBtn');
+
+        async function showMessages() {
+            // Small initial wait so she sees the screen first
+            await new Promise(res => setTimeout(res, 1500));
+
+            for (let msg of messages) {
+                // Show "dri is typing..."
+                typing.style.display = 'block';
+                chat.appendChild(typing); 
+                chat.scrollTop = chat.scrollHeight;
+                
+                // Simulating real typing speed based on message length
+                let typingTime = 1000 + (msg.length * 50); 
+                await new Promise(res => setTimeout(res, typingTime));
+                
+                typing.style.display = 'none';
+                
+                const div = document.createElement('div');
+                div.className = 'bubble incoming show';
+                div.innerText = msg;
+                chat.appendChild(div);
+                
+                chat.scrollTop = chat.scrollHeight;
+                // Wait a bit before the next message
+                await new Promise(res => setTimeout(res, 1000));
+            }
+        }
+
+        heartBtn.onclick = () => {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.8 },
+                colors: ['#ff3b5c', '#ffffff', '#262626']
+            });
+        };
+
+        // Start when page loads
+        window.onload = showMessages;
+    </script>
+</body>
+  </html>
+  
